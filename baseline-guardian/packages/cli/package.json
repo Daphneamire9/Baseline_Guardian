@@ -1,0 +1,33 @@
+{
+  "name": "@baseline/cli",
+  "version": "1.0.0",
+  "bin": {
+    "baseline-guardian": "bin/baseline-guardian"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "scan": "node dist/index.js scan"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.25.0",
+    "@babel/traverse": "^7.25.0",
+    "cheerio": "^1.0.0",
+    "fast-glob": "^3.3.2",
+    "kleur": "^4.1.5",
+    "md5": "^2.3.0",
+    "minimatch": "^9.0.5",
+    "postcss": "^8.4.47",
+    "postcss-safe-parser": "^7.0.0",
+    "web-features": "^0.9.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,24 @@
+{
+  "findings": [
+    {
+      "file": "demo/src/index.html",
+      "line": 4,
+      "column": 9,
+      "code": "@backdrop-filter",
+      "kind": "css-atrule",
+      "featureId": "css.properties.backdrop-filter",
+      "stageRequired": "widely",
+      "message": "CSS property \"backdrop-filter\" not in Baseline(widely)."
+    },
+    {
+      "file": "demo/src/app.ts",
+      "line": 1,
+      "column": 7,
+      "code": "navigator.clipboard.writeText('hello')",
+      "kind": "api",
+      "featureId": "api.clipboard.writeText",
+      "stageRequired": "widely",
+      "message": "API \"writeText\" not in Baseline(widely)."
+    }
+  ]
+}

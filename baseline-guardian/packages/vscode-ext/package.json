@@ -1,0 +1,50 @@
+{
+  "name": "baseline-guardian-vscode",
+  "displayName": "Baseline Guardian",
+  "description": "Inline diagnostics when you use non-Baseline web features.",
+  "version": "1.0.0",
+  "publisher": "Daphneamire9",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:css",
+    "onLanguage:html",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Baseline Guardian",
+      "properties": {
+        "baselineGuardian.stage": {
+          "type": "string",
+          "enum": [
+            "widely",
+            "newly"
+          ],
+          "default": "widely",
+          "description": "Baseline stage to enforce."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.2",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "web-features": "^0.9.0"
+  }
+}

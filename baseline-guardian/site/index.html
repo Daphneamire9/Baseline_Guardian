@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Baseline Guardian — Live Demo</title>
+  <link rel="icon" href="data:;base64,=" />
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;max-width:920px;margin:40px auto;padding:0 16px;line-height:1.45}
+    header{display:flex;align-items:center;gap:12px}
+    header img{height:20px}
+    code,pre{background:#f6f8fa;border:1px solid #eaecef;border-radius:6px}
+    pre{padding:12px;overflow:auto}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef6ff;border:1px solid #cce0ff}
+    .ok{background:#e6ffed;border-color:#b7ebc6}
+    .warn{background:#fff5e6;border-color:#ffdfb7}
+    .findings{margin:16px 0}
+    .finding{border:1px solid #eaecef;border-radius:8px;padding:12px;margin:8px 0}
+    .muted{color:#6a737d}
+  </style>
+</head>
+<body>
+  <header>
+    <img alt="badge" id="badge" src="../baseline-badge.svg" onerror="this.style.display='none'">
+    <h1>Baseline Guardian</h1>
+    <span class="pill" id="status">status: unknown</span>
+  </header>
+
+  <p>This page shows a static sample report and explains how the tool works. For a live scan, run the CLI locally or check the SARIF in the repo’s Security tab.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>Parses JS/TS (Babel), CSS (PostCSS), and HTML (Cheerio)</li>
+    <li>Looks up features in <code>web-features</code> and flags anything not in Baseline (<em>widely</em> or <em>newly</em>)</li>
+    <li>Outputs pretty/JSON/SARIF; VS Code extension adds inline diagnostics</li>
+  </ul>
+
+  <h2>Sample findings</h2>
+  <div class="findings" id="findings"></div>
+
+  <script>
+    fetch('sample-report.json')
+      .then(r => r.json())
+      .then(data => {
+        const list = document.getElementById('findings');
+        const count = (data.findings || []).length;
+        const status = document.getElementById('status');
+        status.textContent = count === 0 ? 'status: clean' : `status: ${count} issue${count>1?'s':''}`;
+        status.className = 'pill ' + (count === 0 ? 'ok' : 'warn');
+        if (!count) {
+          list.innerHTML = '<p class="muted">No issues in sample report.</p>';
+          return;
+        }
+        list.innerHTML = data.findings.map(f => `
+          <div class="finding">
+            <div><strong>${f.message}</strong></div>
+            <div class="muted">${f.file}:${f.line}:${f.column} • ${f.kind} • ${f.featureId}</div>
+            <pre><code>${String(f.code || '').replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</code></pre>
+          </div>`).join('');
+      })
+      .catch(() => {
+        document.getElementById('findings').innerHTML =
+          '<p class="muted">Could not load sample-report.json.</p>';
+      });
+  </script>
+</body>
+</html>
